@@ -45,7 +45,13 @@ export default function Home() {
 // But it does NOT start the payment yet.
       //once the response is received from backend, initialize the payment, by opening the razorpay modal window to capture the payments
       const paymentObject = new (window as any).Razorpay({
+        // he public key (Key ID) is used to initialize the Razorpay checkout modal and associate the transaction with our merchant account. Sensitive operations like order creation and signature verification use the secret key on the backend.
         key: "rzp_test_Q7kh0Z1Ug5Sp4p",
+//         Razorpay Key ID (Public Key)
+// ✔ Safe to expose in frontend
+// ✔ Identifies your merchant account
+// Allows Razorpay to load correct branding & config
+// Associates payment with your account
         order_id: data.id,
         ...data,
         //handler , called when payment is successful, and we need to make backend calls to verify the payment
@@ -128,3 +134,19 @@ export default function Home() {
 // .open()
 //    ↓
 // Checkout modal appears
+
+
+// Frontend
+//    ↓
+// Send courseId to backend
+//    ↓
+// Backend creates order (using secret key)
+//    ↓
+// Frontend gets order_id
+//    ↓
+// Frontend uses public key to open modal
+//    ↓
+// User pays
+//    ↓
+// Backend verifies using secret key
+
