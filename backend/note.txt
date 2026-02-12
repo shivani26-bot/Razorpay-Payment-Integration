@@ -1,0 +1,38 @@
+npm i razorpay nodemon cors express 
+
+
+
+connect nodejs server with razorpay server using instance
+create a razorpay instance and use api keys from razorpay account
+
+
+Razorpay - Best Payment Solution for Online Payments India 
+
+Login to your account, go to dashboard, go to account settings, go to api keys 
+
+Always operate in test mode, they are not real payments  , in order to receive payments we need to do KYC and provide our bank details to the razorpay 
+
+Generate Test Key: we get the test key id and test key secret, before that we need to authenticate with otp received  on our phone number 
+
+
+
+how to verify payments ?
+ const { order_id, payment_id, signature } = req.body;
+we have a secret_key for razorpay using that we will create hmac object 
+generated_signature=order_id+ hmac_object+payment_id combining these three we will create a signature
+now we will compare generated_signature === signature or not
+signature which came in request body from razorpay to client after payment is done
+
+generated_signature is created using the same secret_key
+if  generated_signature === signature  then payment has been done succesfully
+and after that we can add operations such as add the course data so that user can access instance
+
+else we can send message that payment is failed
+
+
+HMAC (Hash-based Message Authentication Code) object is used in cryptography to verify the integrity and authenticity of a message or data. It combines a cryptographic hash function with a secret key to produce a hash value (also called a tag) that can be used to ensure that the message has not been tampered with during transmission.
+
+
+create .env file and store 
+RAZORPAY_KEY_ID = "rzp_test_absdfakjQasdfj"
+RAZORPAY_KEY_SECRET= "kahsdfiasUwhafQerk"
